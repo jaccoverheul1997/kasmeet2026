@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d3b2a">
+<title>KasMeet</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icoon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<header><button data-a="thuis" class="merk">KasMeet</button><span id="plannaam"></span><span class="proef">Proefversie</span></header>
+<nav id="tabs" hidden>
+  <button data-a="tab" data-v="plan">Meetplan</button>
+  <button data-a="tab" data-v="meten">Meten</button>
+  <button data-a="tab" data-v="resultaten">Resultaten</button>
+</nav>
+<main id="scherm"><p>KasMeet wordt geladen.</p></main>
+<div id="melding" role="status" aria-live="polite"></div>
+<dialog id="vraag"><p></p><div class="rij"><button value="nee" data-a="vraag-nee">Annuleren</button><button value="ja" data-a="vraag-ja" class="gevaar"></button></div></dialog>
+<input type="file" id="bestand" accept=".xlsx,.csv" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
