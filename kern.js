@@ -20,6 +20,8 @@ const EENHEDEN = {
 };
 const eenheidVan = (s) => {
   const k = kaal(s);
+  // Ook uitgeschreven vormen, zoals "0=nee; 1=ja". Omgedraaid (0=ja) is bewust niet herkend.
+  if (/^(0\s*=\s*nee\W+1\s*=\s*ja|1\s*=\s*ja\W+0\s*=\s*nee)$/.test(k)) return 'ja/nee';
   return Object.keys(EENHEDEN).find((e) => EENHEDEN[e].includes(k)) || String(s ?? '').trim();
 };
 const SPREEK = { cm: 'centimeter', mm: 'millimeter', m: 'meter', g: 'gram', kg: 'kilogram', mg: 'milligram', '%': 'procent', aantal: '', 'ja/nee': '' };
